@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: 1_staging
+    database: DEV_DB
+    schema: STAGE_SCH
+    description: "Raw data loading"
+    tables:
+      - name: RAW_AQI
+        description: "Raw AQI master data."
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique

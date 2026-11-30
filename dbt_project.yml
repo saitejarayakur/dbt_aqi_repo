@@ -1,0 +1,38 @@
+
+
+name: 'climate_aqi_dbt'
+version: '1.0.0'
+
+
+profile: 'climate_aqi_dbt'
+
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:        
+  - "target"
+  - "dbt_packages"
+
+models:
+  climate_aqi_dbt:
+
+    1_staging:
+      +database: dev_db
+      +schema: stage_sch
+      +materialized: view
+
+    2_cleaning:
+      +database: dev_db
+      +schema: clean_sch      
+      +materialized: view
+      
+    3_consumption:
+      +database: dev_db
+      +schema: consumption_sch      
+      +materialized: table
+      +transient: false 

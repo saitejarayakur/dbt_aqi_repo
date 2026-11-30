@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: clean_aqi_data
+  - name: clean_transposed_aqi_data
+  - name: clean_aqi_final
+  
