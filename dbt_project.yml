@@ -36,3 +36,8 @@ models:
       +schema: consumption_sch      
       +materialized: table
       +transient: false 
+
+tests:
+  climate_aqi_dbt:
+    +database: dev_db
+    +schema: test
